@@ -1,0 +1,40 @@
+<section id="sec-reports" class="hidden animate-fade-in space-y-6">
+    <div class="bg-white p-4 rounded-2xl shadow-sm border flex flex-wrap gap-4 items-center">
+        <span class="text-sm font-bold text-slate-500">XEM BÁO CÁO THEO:</span>
+        <select id="filter-type" onchange="toggleFilterUI()" class="input-field !w-32 !p-2 text-sm">
+            <option value="day">Ngày</option>
+            <option value="month" selected>Tháng</option>
+            <option value="year">Năm</option>
+        </select>
+        <input type="date" id="filter-date" class="input-field !w-40 !p-2 text-sm hidden" onchange="renderReports()">
+        <select id="filter-month" class="input-field !w-40 !p-2 text-sm" onchange="renderReports()"></select>
+        <select id="filter-year" class="input-field !w-32 !p-2 text-sm hidden" onchange="renderReports()"></select>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-indigo-600 text-white p-6 rounded-3xl shadow-lg">
+            <p class="text-xs opacity-80 uppercase font-bold">Tổng doanh thu</p>
+            <h3 class="text-2xl font-black mt-1" id="stat-revenue">0đ</h3>
+        </div>
+        <div class="bg-emerald-500 text-white p-6 rounded-3xl shadow-lg">
+            <p class="text-xs opacity-80 uppercase font-bold">Tỉ lệ lấp phòng</p>
+            <h3 class="text-2xl font-black mt-1" id="stat-occupancy">0%</h3>
+        </div>
+        <div class="bg-amber-500 text-white p-6 rounded-3xl shadow-lg">
+            <p class="text-xs opacity-80 uppercase font-bold">Nguồn khách chính</p>
+            <h3 class="text-2xl font-black mt-1" id="stat-top-source">---</h3>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="report-card p-6">
+            <h3 class="font-bold mb-4 text-slate-500 text-xs uppercase">Phân bổ nguồn khách (%)</h3>
+            <div class="h-[250px] flex justify-center"><canvas id="sourceChart"></canvas></div>
+        </div>
+        <div class="report-card p-6">
+            <h3 class="font-bold mb-4 text-slate-500 text-xs uppercase">Khách sắp Check-in (3 ngày tới)</h3>
+            <div id="warning-list" class="space-y-3"></div>
+        </div>
+    </div>
+    
+    </section>
